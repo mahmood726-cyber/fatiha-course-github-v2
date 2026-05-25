@@ -5388,7 +5388,7 @@ function renderEggerTool(containerId) {
   container.innerHTML = `
     <div class="tool-description">Enter effect sizes and standard errors to calculate Egger's regression test.</div>
     <div class="tool-controls" style="flex-direction:column;">
-      <textarea id="eggerData" rows="8" style="width:100%;background:rgba(0,0,0,0.3);color:#f5f5f0;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:1rem;font-family:monospace;"># Effect, SE (one per line)
+      <textarea id="eggerData" rows="8" style="width:100%;background:rgba(0,0,0,0.3);color:#f5f5f0;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:1rem;font-family:monospace;" aria-label="Egger Data"># Effect, SE (one per line)
 0.45, 0.12
 0.32, 0.15
 0.28, 0.18
@@ -5628,7 +5628,7 @@ function renderPCurveTool(containerId) {
   container.innerHTML = `
     <div class="tool-description">Enter p-values from significant studies (p < 0.05) to analyze the p-curve.</div>
     <div class="tool-controls" style="flex-direction:column;">
-      <textarea id="pcurveData" rows="6" style="width:100%;background:rgba(0,0,0,0.3);color:#f5f5f0;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:1rem;font-family:monospace;"># Enter p-values (p < 0.05), one per line
+      <textarea id="pcurveData" rows="6" style="width:100%;background:rgba(0,0,0,0.3);color:#f5f5f0;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:1rem;font-family:monospace;" aria-label="Pcurve Data"># Enter p-values (p < 0.05), one per line
 0.001
 0.012
 0.003
@@ -6375,7 +6375,7 @@ function renderSlideContent(slide) {
           <div class="checklist-section">
             <h4>${section.heading}</h4>
             <ul>
-              ${section.items.map(item => `<li><input type="checkbox" class="checklist-box"> ${item}</li>`).join('')}
+              ${section.items.map(item => `<li><input type="checkbox" class="checklist-box" aria-label="${section.heading}"> ${item}</li>`).join('')}
             </ul>
           </div>
         `).join('')}

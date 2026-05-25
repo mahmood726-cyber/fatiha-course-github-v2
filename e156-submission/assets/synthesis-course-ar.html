@@ -8335,11 +8335,11 @@
 <div class="animate delay-2" id="bayesianPosteriorTool" style="min-height: 300px; background: rgba(30,39,97,0.05); border-radius: 8px; padding: 1rem;">
 <div style="margin-bottom: 1rem;">
 <label style="font-weight:600;">القوة السابقة: <span id="priorStrengthLabel">غامضة</span></label><br/>
-<input id="priorStrengthSlider" max="100" min="0" oninput="updateBayesianPosterior()" style="width:100%;" type="range" value="10"/>
+<input id="priorStrengthSlider" max="100" min="0" oninput="updateBayesianPosterior()" style="width:100%;" type="range" value="10" aria-label="التفاعلية: المتخيل الخلفي" />
 </div>
 <div style="margin-bottom: 1rem;">
 <label style="font-weight:600;">المتوسط السابق (سجل-OR): <span id="priorMeanLabel">0.00</span></label><br/>
-<input id="priorMeanSlider" max="200" min="-200" oninput="updateBayesianPosterior()" style="width:100%;" type="range" value="0"/>
+<input id="priorMeanSlider" max="200" min="-200" oninput="updateBayesianPosterior()" style="width:100%;" type="range" value="0" aria-label="التفاعلية: المتخيل الخلفي" />
 </div>
 <div id="bayesianPlotArea" style="width:100%; min-height:220px;"></div>
 </div>
@@ -9180,11 +9180,11 @@
 <div style="font-weight:600; text-align:center;">أحداث</div>
 <div style="font-weight:600; text-align:center;">إجمالي N</div>
 <div style="font-weight:600;">العلاج</div>
-<input id="fi-eventsTx" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="15"/>
-<input id="fi-nTx" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="100"/>
+<input id="fi-eventsTx" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="15" aria-label="تفاعلية: حاسبة الهشاشة" />
+<input id="fi-nTx" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="100" aria-label="تفاعلية: حاسبة الهشاشة" />
 <div style="font-weight:600;">تحكم</div>
-<input id="fi-eventsCtrl" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="30"/>
-<input id="fi-nCtrl" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="100"/>
+<input id="fi-eventsCtrl" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="30" aria-label="Fi events Ctrl" />
+<input id="fi-nCtrl" style="padding:0.3rem; border:1px solid #ccc; border-radius:4px; text-align:center;" type="number" value="100" aria-label="Fi n Ctrl" />
 </div>
 <button class="btn primary" onclick="calculateFragilityIndex()">حساب مؤشر الهشاشة</button>
 <div id="fragilityResult" style="margin-top:1rem; padding:1rem; background:rgba(212,175,55,0.1); border-radius:6px; display:none;"></div>
@@ -11314,24 +11314,24 @@
 </thead>
 <tbody id="studyTableBody">
 <tr>
-<td><input type="text" value="Study 1"/></td>
-<td><input step="0.01" type="number" value="1.25"/></td>
-<td><input step="0.01" type="number" value="0.95"/></td>
-<td><input step="0.01" type="number" value="1.64"/></td>
+<td><input type="text" value="Study 1" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.25" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="0.95" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.64" aria-label="Input" /></td>
 <td><button class="btn-small" onclick="removeStudyRow(this)">×</button></td>
 </tr>
 <tr>
-<td><input type="text" value="Study 2"/></td>
-<td><input step="0.01" type="number" value="1.42"/></td>
-<td><input step="0.01" type="number" value="1.10"/></td>
-<td><input step="0.01" type="number" value="1.83"/></td>
+<td><input type="text" value="Study 2" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.42" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.10" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.83" aria-label="Input" /></td>
 <td><button class="btn-small" onclick="removeStudyRow(this)">×</button></td>
 </tr>
 <tr>
-<td><input type="text" value="Study 3"/></td>
-<td><input step="0.01" type="number" value="0.98"/></td>
-<td><input step="0.01" type="number" value="0.72"/></td>
-<td><input step="0.01" type="number" value="1.33"/></td>
+<td><input type="text" value="Study 3" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="0.98" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="0.72" aria-label="Input" /></td>
+<td><input step="0.01" type="number" value="1.33" aria-label="Input" /></td>
 <td><button class="btn-small" onclick="removeStudyRow(this)">×</button></td>
 </tr>
 </tbody>
@@ -11353,7 +11353,7 @@
 </div>
 <div class="form-group">
 <label>
-<input checked="" id="useHKSJ" type="checkbox"/> استخدم تعديل HKSJ
+<input checked="" id="useHKSJ" type="checkbox" aria-label="Use HKSJ" /> استخدم تعديل HKSJ
                   </label>
 </div>
 <button class="btn-small primary" onclick="runMetaAnalysis()">تشغيل التحليل</button>
@@ -11481,7 +11481,7 @@
 <div class="grade-factors">
 <div class="form-group" style="margin-bottom: 0.5rem;">
 <label style="display: flex; align-items: center; gap: 0.5rem;">
-<select id="gradeRoB" style="width: 100px;">
+<select id="gradeRoB" style="width: 100px;" aria-label="بداية اليقين">
 <option value="0">None</option>
 <option value="-1">جدي (-1)</option>
 <option value="-2">خطيرة جدًا (-2)</option>
@@ -11491,7 +11491,7 @@
 </div>
 <div class="form-group" style="margin-bottom: 0.5rem;">
 <label style="display: flex; align-items: center; gap: 0.5rem;">
-<select id="gradeInconsistency" style="width: 100px;">
+<select id="gradeInconsistency" style="width: 100px;" aria-label="Grade Inconsistency">
 <option value="0">None</option>
 <option value="-1">جدي (-1)</option>
 <option value="-2">خطيرة جدًا (-2)</option>
@@ -11501,7 +11501,7 @@
 </div>
 <div class="form-group" style="margin-bottom: 0.5rem;">
 <label style="display: flex; align-items: center; gap: 0.5rem;">
-<select id="gradeIndirectness" style="width: 100px;">
+<select id="gradeIndirectness" style="width: 100px;" aria-label="Grade Indirectness">
 <option value="0">None</option>
 <option value="-1">جدي (-1)</option>
 <option value="-2">خطيرة جدًا (-2)</option>
@@ -11511,7 +11511,7 @@
 </div>
 <div class="form-group" style="margin-bottom: 0.5rem;">
 <label style="display: flex; align-items: center; gap: 0.5rem;">
-<select id="gradeImprecision" style="width: 100px;">
+<select id="gradeImprecision" style="width: 100px;" aria-label="Grade Imprecision">
 <option value="0">None</option>
 <option value="-1">جدي (-1)</option>
 <option value="-2">خطيرة جدًا (-2)</option>
@@ -11521,7 +11521,7 @@
 </div>
 <div class="form-group" style="margin-bottom: 0.5rem;">
 <label style="display: flex; align-items: center; gap: 0.5rem;">
-<select id="gradePubBias" style="width: 100px;">
+<select id="gradePubBias" style="width: 100px;" aria-label="Grade Pub Bias">
 <option value="0">None</option>
 <option value="-1">جدي (-1)</option>
 <option value="-2">خطيرة جدًا (-2)</option>
@@ -12673,7 +12673,7 @@
         html += `<div style="margin-bottom:0.75rem; padding:0.75rem; background:white; border-radius:6px; border:1px solid #e2e8f0;">
           <div style="font-weight:600; margin-bottom:0.25rem;">${c.label}</div>
           <div style="font-size:0.8rem; color:#718096; margin-bottom:0.5rem;">${c.desc}</div>
-          <select id="cerqual-${c.id}" onchange="updateCERQual()" style="width:100%; padding:0.3rem; border:1px solid #ccc; border-radius:4px;">
+          <select id="cerqual-${c.id}" onchange="updateCERQual()" style="width:100%; padding:0.3rem; border:1px solid #ccc; border-radius:4px;" aria-label="Cerqual ${c.id}">
             ${levels.map((l, i) => `<option value="${i}">${l}</option>`).join('')} </select> </div>`; }); أتش تي أم أل +='<div id="cerqualResult" style="margin-top:0.75rem; padding:0.75rem; background:rgba(212,175,55,0.1); border-radius:6px;"></div>';
       container.innerHTML = html;
       updateCERQual();
@@ -12705,7 +12705,7 @@
       ];
       container.innerHTML = items.map((item, i) =>
         `<label style="display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0; border-bottom:1px solid #e2e8f0; cursor:pointer;">
-          <input type="checkbox" id="repro-${i}" onchange="updateReproScore()" style="width:18px;height:18px;accent-color:#D4AF37;">
+          <input type="checkbox" id="repro-${i}" onchange="updateReproScore()" style="width:18px;height:18px;accent-color:#D4AF37;" aria-label="Repro ${i}">
           <span style="font-size:0.9rem;">${item}</span>
         </label>`
       ).join('');
@@ -12780,10 +12780,10 @@
       data.studies.forEach(study => {
         const row = document.createElement('tr');
         row.innerHTML = `
-          <td><input type="text" value="${study.name}"></td>
-          <td><input type="number" step="0.01" value="${study.effect.toFixed(2)}"></td>
-          <td><input type="number" step="0.01" value="${study.lo.toFixed(2)}"></td>
-          <td><input type="number" step="0.01" value="${study.hi.toFixed(2)}"></td>
+          <td><input type="text" value="${study.name}" aria-label="Input"></td>
+          <td><input type="number" step="0.01" value="${study.effect.toFixed(2)}" aria-label="Input"></td>
+          <td><input type="number" step="0.01" value="${study.lo.toFixed(2)}" aria-label="Input"></td>
+          <td><input type="number" step="0.01" value="${study.hi.toFixed(2)}" aria-label="Input"></td>
           <td><button class="btn-small" onclick="removeStudyRow(this)">×</button></td>
         `;
         tbody.appendChild(row);
@@ -13452,10 +13452,10 @@
       const rowCount = tbody.rows.length + 1;
       const row = document.createElement('tr');
       row.innerHTML = `
-        <td><input type="text" value="Study ${rowCount}"></td>
-        <td><input type="number" step="0.01" value="1.00"></td>
-        <td><input type="number" step="0.01" value="0.80"></td>
-        <td><input type="number" step="0.01" value="1.25"></td>
+        <td><input type="text" value="Study ${rowCount}" aria-label="Input"></td>
+        <td><input type="number" step="0.01" value="1.00" aria-label="Input"></td>
+        <td><input type="number" step="0.01" value="0.80" aria-label="Input"></td>
+        <td><input type="number" step="0.01" value="1.25" aria-label="Input"></td>
         <td><button class="btn-small" onclick="removeStudyRow(this)">×</button></td>
       `;
       tbody.appendChild(row);
@@ -14992,7 +14992,7 @@
         <div class="confidence-label">How confident are you in your prediction?</div>
         <div class="confidence-slider-container">
           <input type="range" class="confidence-slider" min="0" max="100" value="50"
-                 oninput="updateConfidenceDisplay(this)">
+                 oninput="updateConfidenceDisplay(this)" aria-label="50%">
           <span class="confidence-value">50%</span>
         </div>
         <div class="confidence-labels">
