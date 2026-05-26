@@ -3,7 +3,7 @@
   "slug": "fatiha-evidence-synthesis-course",
   "author": "Mahmood Ahmad",
   "date": "2026-03-26",
-  "path": "C:\\Projects\\Fatiha-course-github-v2",
+  "path": "..",
   "type": "methods",
   "primary_estimand": "Mean difference",
   "summary": "An open-access multilingual course platform delivering 26 interactive evidence synthesis modules across 12 languages.",
