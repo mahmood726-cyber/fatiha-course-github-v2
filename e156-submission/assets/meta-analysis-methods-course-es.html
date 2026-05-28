@@ -6922,7 +6922,7 @@ function generateForest() {
         thickness: 3,
         width: 0
       },
-      text: [`Pooled (${model})<br>RR: ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})`],
+      text: [`Pooled (${_escHtml(model)})<br>RR: ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})`],
       hoverinfo: 'text',
       name: 'Pooled'
     };
@@ -6963,7 +6963,7 @@ function generateForest() {
       },
       yaxis: {
         tickvals: [...yValues, 0],
-        ticktext: [...studyNames, `<b>Pooled (${model})</b>`],
+        ticktext: [...studyNames, `<b>Pooled (${_escHtml(model)})</b>`],
         showgrid: false,
         zeroline: false
       },

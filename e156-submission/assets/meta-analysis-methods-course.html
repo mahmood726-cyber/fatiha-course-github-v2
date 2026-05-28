@@ -6986,7 +6986,7 @@ function generateForest() {
         thickness: 3,
         width: 0
       },
-      text: [`Pooled (${model})<br>RR: ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})`],
+      text: [`Pooled (${_escHtml(model)})<br>RR: ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})`],
       hoverinfo: 'text',
       name: 'Pooled'
     };
@@ -7027,7 +7027,7 @@ function generateForest() {
       },
       yaxis: {
         tickvals: [...yValues, 0],
-        ticktext: [...studyNames, `<b>Pooled (${model})</b>`],
+        ticktext: [...studyNames, `<b>Pooled (${_escHtml(model)})</b>`],
         showgrid: false,
         zeroline: false
       },
@@ -7589,7 +7589,7 @@ Study                RR (95% CI)  │${' '.repeat(nullPos-1)}│
   pooledLine = pooledLine.substring(0, pooledPos) + '◆' + pooledLine.substring(pooledPos + 1);
 
   forestText += `─────────────────────────────────┼${'─'.repeat(width)}┤
-Pooled (${model})    ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})   │${pooledLine}│
+Pooled (${_escHtml(model)})    ${usedRR.toFixed(2)} (${usedLower.toFixed(2)}-${usedUpper.toFixed(2)})   │${pooledLine}│
 
 <strong>Heterogeneity:</strong>
 Q = ${Q.toFixed(2)}, df = ${df}, p ${Q > df * 2 ? '< 0.05' : '≥ 0.05'}
