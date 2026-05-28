@@ -13421,7 +13421,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       output.style.display = 'block';
       output.innerHTML = `
         <strong>Research Question:</strong><br>
-        <em>${question}</em>
+        <em>${escapeHtml(question)}</em>
       `;
     }
 
@@ -13636,7 +13636,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
         <div style="display: flex; gap: 0.25rem; justify-content: center; margin-top: 0.5rem;">
           ${domains.map((id, i) => {
             const val = values[i];
-            return `<div style="width: 20px; height: 20px; border-radius: 50%; background: ${colors[val]};" title="D${i+1}: ${val}"></div>`;
+            return `<div style="width: 20px; height: 20px; border-radius: 50%; background: ${colors[val]};" title="D${i+1}: ${escapeHtml(val)}"></div>`;
           }).join('')}
         </div>
       `;
@@ -13971,7 +13971,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
           </div>
         ` : `
           <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(34,197,94,0.1); border-radius: 4px; font-size: 0.75rem;">
-            No missing studies detected on the ${side} side.
+            No missing studies detected on the ${escapeHtml(side)} side.
           </div>
         `}
       `;

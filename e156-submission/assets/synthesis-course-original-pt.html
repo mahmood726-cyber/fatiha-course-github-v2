@@ -9906,7 +9906,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       const resultsDiv = document.getElementById('effectResults');
       resultsDiv.style.display = 'block';
       resultsDiv.innerHTML = `
-        <div class="result-row"><span class="label">Effect (${type}):</span><span class="value">${effect.toFixed(3)}</span></div>
+        <div class="result-row"><span class="label">Effect (${escapeHtml(type)}):</span><span class="value">${effect.toFixed(3)}</span></div>
         <div class="result-row"><span class="label">95% CI:</span><span class="value">[${ciLo.toFixed(3)}, ${ciHi.toFixed(3)}]</span></div>
         <div class="result-row"><span class="label">SE (log):</span><span class="value">${se.toFixed(4)}</span></div>
       `;
@@ -10007,7 +10007,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       output.style.display = 'block';
       output.innerHTML = `
         <strong>Research Question:</strong><br>
-        <em>${question}</em>
+        <em>${escapeHtml(question)}</em>
       `;
     }
 
@@ -10222,7 +10222,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
         <div style="display: flex; gap: 0.25rem; justify-content: center; margin-top: 0.5rem;">
           ${domains.map((id, i) => {
             const val = values[i];
-            return `<div style="width: 20px; height: 20px; border-radius: 50%; background: ${colors[val]};" title="D${i+1}: ${val}"></div>`;
+            return `<div style="width: 20px; height: 20px; border-radius: 50%; background: ${colors[val]};" title="D${i+1}: ${escapeHtml(val)}"></div>`;
           }).join('')}
         </div>
       `;
@@ -10413,7 +10413,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       document.getElementById('looResults').style.display = 'block';
       document.getElementById('looSummary').innerHTML = `
         <div class="result-row"><span class="label">Original pooled effect:</span><span class="value">${originalEffect.toFixed(3)}</span></div>
-        <div class="result-row"><span class="label">Most influential study:</span><span class="value">${mostInfluential}</span></div>
+        <div class="result-row"><span class="label">Most influential study:</span><span class="value">${escapeHtml(mostInfluential)}</span></div>
         <div class="result-row"><span class="label">Sensitivity concern:</span><span class="value ${sensitivityIssue ? 'red' : ''}">${sensitivityIssue ? 'Yes - significance changes' : 'No - results robust'}</span></div>
         <div style="margin-top: 0.5rem; font-size: 0.7rem; color: var(--light-text);">
           ${results.map(r => `Omit ${r.omitted}: ${r.effect.toFixed(3)} [${r.ciLo.toFixed(3)}, ${r.ciHi.toFixed(3)}] I²=${r.i2.toFixed(0)}%`).join('<br>')}
@@ -10443,7 +10443,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
           ${looResults.map((r, i) => {
             const y = 25 + i * 22;
             return `
-              <text x="5" y="${y + 3}" font-size="8" fill="#333">${r.omitted}</text>
+              <text x="5" y="${y + 3}" font-size="8" fill="#333">${escapeHtml(r.omitted)}</text>
               <line x1="${scale(r.ciLo)}" y1="${y}" x2="${scale(r.ciHi)}" y2="${y}" stroke="#1E2761" stroke-width="1" />
               <circle cx="${scale(r.effect)}" cy="${y}" r="4" fill="#1E2761" />
               <text x="380" y="${y + 3}" font-size="7" fill="#333">${r.effect.toFixed(2)} [${r.ciLo.toFixed(2)}, ${r.ciHi.toFixed(2)}]</text>
@@ -10557,7 +10557,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
           </div>
         ` : `
           <div style="margin-top: 0.5rem; padding: 0.5rem; background: rgba(34,197,94,0.1); border-radius: 4px; font-size: 0.75rem;">
-            No missing studies detected on the ${side} side.
+            No missing studies detected on the ${escapeHtml(side)} side.
           </div>
         `}
       `;
