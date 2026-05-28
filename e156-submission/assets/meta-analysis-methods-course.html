@@ -7855,7 +7855,7 @@ ${minY.toFixed(2)} +${'-'.repeat(width)}+
       ${minX.toFixed(1)}${' '.repeat(Math.round(width / 2) - 6)}0.0${' '.repeat(Math.round(width / 2) - 6)}${maxX.toFixed(1)}
                     log(RR)
 
-<strong>Legend:</strong> ${studies.map((s, i) => `${String.fromCharCode(65 + i)}=${s.name}`).join(', ')}
+<strong>Legend:</strong> ${studies.map((s, i) => `${String.fromCharCode(65 + i)}=${_escHtml(s.name)}`).join(', ')}
 Reference line at pooled log(RR) = ${pooledLogRR.toFixed(3)}
 
 <strong>Egger's Test for Funnel Plot Asymmetry:</strong>
