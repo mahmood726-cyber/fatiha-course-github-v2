@@ -6827,6 +6827,7 @@
                 <div id="rebox-funnel" class="hidden-reveal">
                   <div id="reboxetine-funnel" style="background: white; border-radius: 8px; padding: 1rem; margin: 1rem 0;"></div>
                   <script>
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
                     // This will be called when revealed
                     setTimeout(() => {
                       if (document.getElementById('rebox-funnel').classList.contains('hidden-reveal') === false) {
@@ -14043,7 +14044,7 @@
       const resultsDiv = document.getElementById('effectResults');
       resultsDiv.style.display = 'block';
       resultsDiv.innerHTML = `
-        <div class="result-row"><span class="label">Effect (${type}):</span><span class="value">${effect.toFixed(3)}</span></div>
+        <div class="result-row"><span class="label">Effect (${escapeHtml(type)}):</span><span class="value">${effect.toFixed(3)}</span></div>
         <div class="result-row"><span class="label">95% CI:</span><span class="value">[${ciLo.toFixed(3)}, ${ciHi.toFixed(3)}]</span></div>
         <div class="result-row"><span class="label">SE${type === 'RD' ? '' : ' (log)'}:</span><span class="value">${se.toFixed(4)}</span></div>
       `;
@@ -14307,7 +14308,7 @@
       const labels = { low: 'Low Risk of Bias', some: 'Some Concerns', high: 'High Risk of Bias' };
 
       document.getElementById('robOverall').innerHTML = `
-        <span style="color: ${colors[overall]};">${labels[overall]}</span>
+        <span style="color: ${colors[overall]};">${escapeHtml(labels[overall])}</span>
       `;
       document.getElementById('robOverall').style.background = overall === 'low' ? 'rgba(34,197,94,0.1)' :
                                                                 overall === 'some' ? 'rgba(245,158,11,0.1)' : 'rgba(197,48,48,0.1)';
