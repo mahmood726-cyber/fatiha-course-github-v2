@@ -12611,7 +12611,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
             const y = 25 + i * 28;
             const size = Math.max(4, Math.sqrt(meta.weights[i]) * 12);
             return `
-              <text x="5" y="${y + 4}" font-size="9" fill="#333">${s.label || 'Study ' + (i+1)}</text>
+              <text x="5" y="${y + 4}" font-size="9" fill="#333">${escapeHtml(s.label || 'Study ' + (i+1))}</text>
               <line x1="${scale(s.ciLo)}" y1="${y}" x2="${scale(s.ciHi)}" y2="${y}" stroke="#1E2761" stroke-width="1.5" />
               <rect x="${scale(s.effect) - size/2}" y="${y - size/2}" width="${size}" height="${size}" fill="#1E2761" />
               <text x="420" y="${y + 4}" font-size="8" fill="#333">${s.effect.toFixed(2)} [${s.ciLo.toFixed(2)}, ${s.ciHi.toFixed(2)}]</text>
@@ -13827,10 +13827,10 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       document.getElementById('looResults').style.display = 'block';
       document.getElementById('looSummary').innerHTML = `
         <div class="result-row"><span class="label">Original pooled effect:</span><span class="value">${originalEffect.toFixed(3)}</span></div>
-        <div class="result-row"><span class="label">Most influential study:</span><span class="value">${mostInfluential}</span></div>
+        <div class="result-row"><span class="label">Most influential study:</span><span class="value">${escapeHtml(mostInfluential)}</span></div>
         <div class="result-row"><span class="label">Sensitivity concern:</span><span class="value ${sensitivityIssue ? 'red' : ''}">${sensitivityIssue ? 'Yes - significance changes' : 'No - results robust'}</span></div>
         <div style="margin-top: 0.5rem; font-size: 0.7rem; color: var(--light-text);">
-          ${results.map(r => `Omit ${r.omitted}: ${r.effect.toFixed(3)} [${r.ciLo.toFixed(3)}, ${r.ciHi.toFixed(3)}] I²=${r.i2.toFixed(0)}%`).join('<br>')}
+          ${results.map(r => `Omit ${escapeHtml(r.omitted)}: ${r.effect.toFixed(3)} [${r.ciLo.toFixed(3)}, ${r.ciHi.toFixed(3)}] I²=${r.i2.toFixed(0)}%`).join('<br>')}
         </div>
       `;
 
@@ -13857,7 +13857,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
           ${looResults.map((r, i) => {
             const y = 25 + i * 22;
             return `
-              <text x="5" y="${y + 3}" font-size="8" fill="#333">${r.omitted}</text>
+              <text x="5" y="${y + 3}" font-size="8" fill="#333">${escapeHtml(r.omitted)}</text>
               <line x1="${scale(r.ciLo)}" y1="${y}" x2="${scale(r.ciHi)}" y2="${y}" stroke="#1E2761" stroke-width="1" />
               <circle cx="${scale(r.effect)}" cy="${y}" r="4" fill="#1E2761" />
               <text x="380" y="${y + 3}" font-size="7" fill="#333">${r.effect.toFixed(2)} [${r.ciLo.toFixed(2)}, ${r.ciHi.toFixed(2)}]</text>

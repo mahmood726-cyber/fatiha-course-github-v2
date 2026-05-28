@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Source+Sans+Pro:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <script>
+function escapeHtml(s){return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
 if (typeof Plotly === 'undefined') {
   document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('[id*="plot"], [id*="chart"], .plotly-graph-div, .js-plotly-plot').forEach(function(el) {
@@ -5235,7 +5236,7 @@ function updateFunnelPlot() {
     <div class="chart-description" aria-live="polite">
       Funnel plot showing ${numStudies} studies. True effect: ${trueEffect.toFixed(2)}.
       Observed pooled effect: ${pooledEffect.toFixed(2)} (${inflation === 'N/A' ? 'true effect is zero' : inflation > 0 ? inflation + '% inflation' : 'no inflation'}).
-      Publication bias level: ${biasDesc}. Plot appears ${asymmetryDesc}.
+      Publication bias level: ${escapeHtml(biasDesc)}. Plot appears ${escapeHtml(asymmetryDesc)}.
     </div>
     <button onclick="this.previousElementSibling.classList.toggle('chart-description-visible')"
             style="font-size:0.75rem;padding:0.25rem 0.5rem;margin-bottom:0.75rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:4px;color:var(--cream);cursor:pointer;">
@@ -6784,13 +6785,13 @@ function printCertificate() {
         <p class="subtitle">Publication Bias Detective Training Program</p>
         <div class="body">
           <p>This is to certify that</p>
-          <div class="name">${document.getElementById('certName').textContent}</div>
+          <div class="name">${escapeHtml(document.getElementById('certName').textContent)}</div>
           <p>has successfully completed the</p>
           <p><strong style="color: #1e3a5f; font-size: 1.2rem;">Publication Bias Detective Course</strong></p>
           <p>demonstrating proficiency in identifying, assessing, and mitigating publication bias in systematic reviews and meta-analyses.</p>
         </div>
-        <div class="date">${document.getElementById('certDate').textContent}</div>
-        <div class="id">${document.getElementById('certId').textContent}</div>
+        <div class="date">${escapeHtml(document.getElementById('certDate').textContent)}</div>
+        <div class="id">${escapeHtml(document.getElementById('certId').textContent)}</div>
       </div>
     </body>
     </html>

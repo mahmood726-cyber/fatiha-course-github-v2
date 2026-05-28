@@ -10416,7 +10416,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
         <div class="result-row"><span class="label">Most influential study:</span><span class="value">${escapeHtml(mostInfluential)}</span></div>
         <div class="result-row"><span class="label">Sensitivity concern:</span><span class="value ${sensitivityIssue ? 'red' : ''}">${sensitivityIssue ? 'Yes - significance changes' : 'No - results robust'}</span></div>
         <div style="margin-top: 0.5rem; font-size: 0.7rem; color: var(--light-text);">
-          ${results.map(r => `Omit ${r.omitted}: ${r.effect.toFixed(3)} [${r.ciLo.toFixed(3)}, ${r.ciHi.toFixed(3)}] I²=${r.i2.toFixed(0)}%`).join('<br>')}
+          ${results.map(r => `Omit ${escapeHtml(r.omitted)}: ${r.effect.toFixed(3)} [${r.ciLo.toFixed(3)}, ${r.ciHi.toFixed(3)}] I²=${r.i2.toFixed(0)}%`).join('<br>')}
         </div>
       `;
 

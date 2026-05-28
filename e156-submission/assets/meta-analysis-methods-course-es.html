@@ -10,6 +10,7 @@ HTML
  Plotly para gráficos interactivos 
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
 <script>
+function _escHtml(s){return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
 if (typeof Plotly === 'undefined') {
   document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('[id*="plot"], [id*="chart"], .plotly-graph-div, .js-plotly-plot').forEach(function(el) {
@@ -6442,10 +6443,10 @@ ASCEND 2018, -0.13, 0.05</textarea>
 }
 
 function generatePICO() {
-  const p = document.getElementById('pico-p').value || '[Population]';
-  const i = document.getElementById('pico-i').value || '[Intervention]';
-  const c = document.getElementById('pico-c').value || '[Comparator]';
-  const o = document.getElementById('pico-o').value || '[Outcome]';
+  const p = _escHtml(document.getElementById('pico-p').value || '[Population]');
+  const i = _escHtml(document.getElementById('pico-i').value || '[Intervention]');
+  const c = _escHtml(document.getElementById('pico-c').value || '[Comparator]');
+  const o = _escHtml(document.getElementById('pico-o').value || '[Outcome]');
 
   const output = document.getElementById('pico-output');
   output.style.display = 'block';
@@ -6487,13 +6488,13 @@ function generateSearch() {
 <strong>Estrategia de Busqueda MEDLINE:</strong>
 
 1. Poblacion:
-   (${popTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${popTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 2. Intervencion:
-   (${intTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${intTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 3. Desenlace:
-   (${outTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${outTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 4. Combinado:
    #1 AND #2 AND #3
@@ -6603,12 +6604,12 @@ Estudio ${i+1}: ${s.id}
 }
 
 function generateRoB() {
-  const id = document.getElementById('rob-id').value || 'Study';
-  const d1 = document.getElementById('rob-d1').value;
-  const d2 = document.getElementById('rob-d2').value;
-  const d3 = document.getElementById('rob-d3').value;
-  const d4 = document.getElementById('rob-d4').value;
-  const d5 = document.getElementById('rob-d5').value;
+  const id = _escHtml(document.getElementById('rob-id').value || 'Study');
+  const d1 = _escHtml(document.getElementById('rob-d1').value);
+  const d2 = _escHtml(document.getElementById('rob-d2').value);
+  const d3 = _escHtml(document.getElementById('rob-d3').value);
+  const d4 = _escHtml(document.getElementById('rob-d4').value);
+  const d5 = _escHtml(document.getElementById('rob-d5').value);
 
   const domains = [d1, d2, d3, d4, d5];
   let overall = 'Riesgo bajo';
@@ -7451,7 +7452,7 @@ Estudio              RR (IC 95%)  │${' '.repeat(nullPos-1)}│
     line = line.substring(0, lowerPos) + '├' + '─'.repeat(Math.max(0, upperPos - lowerPos - 1)) + '┤' + line.substring(upperPos + 1);
     line = line.substring(0, pos) + '■' + line.substring(pos + 1);
 
-    const name = (s.name + ' '.repeat(15)).substring(0, 15);
+    const name = _escHtml((s.name + ' '.repeat(15)).substring(0, 15));
     const ci = `${s.rr.toFixed(2)} (${s.lower.toFixed(2)}-${s.upper.toFixed(2)})`;
     forestText += `${name}  ${ci.padEnd(16)} │${line}│\n`;
   });
@@ -7651,7 +7652,7 @@ La inspeccion visual y comparacion con registros de ensayos son mas informativos
 }
 
 function calculateGRADE() {
-  const outcome = document.getElementById('grade-outcome').value;
+  const outcome = _escHtml(document.getElementById('grade-outcome').value);
   const design = document.getElementById('grade-design').value;
   const rob = document.getElementById('grade-rob').checked;
   const incon = document.getElementById('grade-incon').checked;

@@ -6489,10 +6489,10 @@ ASCEND 2018, -0.13, 0.05</textarea>
 }
 
 function generatePICO() {
-  const p = document.getElementById('pico-p').value || '[Population]';
-  const i = document.getElementById('pico-i').value || '[Intervention]';
-  const c = document.getElementById('pico-c').value || '[Comparator]';
-  const o = document.getElementById('pico-o').value || '[Outcome]';
+  const p = _escHtml(document.getElementById('pico-p').value || '[Population]');
+  const i = _escHtml(document.getElementById('pico-i').value || '[Intervention]');
+  const c = _escHtml(document.getElementById('pico-c').value || '[Comparator]');
+  const o = _escHtml(document.getElementById('pico-o').value || '[Outcome]');
 
   const output = document.getElementById('pico-output');
   output.style.display = 'block';
@@ -6534,13 +6534,13 @@ function generateSearch() {
 <strong>MEDLINE Search Strategy:</strong>
 
 1. Population:
-   (${popTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${popTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 2. Intervention:
-   (${intTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${intTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 3. Outcome:
-   (${outTerms.map(t => `"${t}"[tiab]`).join(' OR ')})
+   (${outTerms.map(t => `"${_escHtml(t)}"[tiab]`).join(' OR ')})
 
 4. Combined:
    #1 AND #2 AND #3
@@ -6650,12 +6650,12 @@ Study ${i+1}: ${s.id}
 }
 
 function generateRoB() {
-  const id = document.getElementById('rob-id').value || 'Study';
-  const d1 = document.getElementById('rob-d1').value;
-  const d2 = document.getElementById('rob-d2').value;
-  const d3 = document.getElementById('rob-d3').value;
-  const d4 = document.getElementById('rob-d4').value;
-  const d5 = document.getElementById('rob-d5').value;
+  const id = _escHtml(document.getElementById('rob-id').value || 'Study');
+  const d1 = _escHtml(document.getElementById('rob-d1').value);
+  const d2 = _escHtml(document.getElementById('rob-d2').value);
+  const d3 = _escHtml(document.getElementById('rob-d3').value);
+  const d4 = _escHtml(document.getElementById('rob-d4').value);
+  const d5 = _escHtml(document.getElementById('rob-d5').value);
 
   const domains = [d1, d2, d3, d4, d5];
   let overall = 'Low risk';
@@ -6806,9 +6806,7 @@ Pooled SD = ${pooledSD.toFixed(2)}
 }
 
 function _escHtml(s) {
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 }
 
 function generateForest() {
@@ -7565,7 +7563,7 @@ Study                RR (95% CI)  │${' '.repeat(nullPos-1)}│
     line = line.substring(0, lowerPos) + '├' + '─'.repeat(Math.max(0, upperPos - lowerPos - 1)) + '┤' + line.substring(upperPos + 1);
     line = line.substring(0, pos) + '■' + line.substring(pos + 1);
 
-    const name = (s.name + ' '.repeat(15)).substring(0, 15);
+    const name = _escHtml((s.name + ' '.repeat(15)).substring(0, 15));
     const ci = `${s.rr.toFixed(2)} (${s.lower.toFixed(2)}-${s.upper.toFixed(2)})`;
     forestText += `${name}  ${ci.padEnd(16)} │${line}│\n`;
   });
@@ -7866,7 +7864,7 @@ Visual inspection and comparison to trial registries are more informative.
 }
 
 function calculateGRADE() {
-  const outcome = document.getElementById('grade-outcome').value;
+  const outcome = _escHtml(document.getElementById('grade-outcome').value);
   const design = document.getElementById('grade-design').value;
   const rob = parseInt(document.getElementById('grade-rob').value, 10) || 0;
   const incon = parseInt(document.getElementById('grade-incon').value, 10) || 0;
