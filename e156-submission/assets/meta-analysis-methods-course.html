@@ -6825,18 +6825,37 @@ function _escHtml(s) {
 function generateForest() {
   const data = document.getElementById('forest-data').value;
   const model = document.getElementById('forest-model').value;
+  const output = document.getElementById('forest-output');
+  output.style.display = 'block';
 
-  const studies = data.split('\n').filter(l => l.trim()).map(line => {
+  // Validate/parse rows (mirrors generateFunnelFromForest so a single bad
+  // row, an se=0 row, or k<2 shows a friendly error instead of "NaN%").
+  const rawLines = data.split('\n').map(l => l.trim()).filter(l => l);
+  const studies = rawLines.map(line => {
     const parts = line.split(',').map(p => p.trim());
-    return {
-      name: _escHtml(parts[0]),
-      rr: parseFloat(parts[1]),
-      lower: parseFloat(parts[2]),
-      upper: parseFloat(parts[3]),
-      logRR: Math.log(parseFloat(parts[1])),
-      se: (Math.log(parseFloat(parts[3])) - Math.log(parseFloat(parts[2]))) / (2 * 1.96)
-    };
-  });
+    if (parts.length < 4) return null;
+    const rr = parseFloat(parts[1]);
+    const lower = parseFloat(parts[2]);
+    const upper = parseFloat(parts[3]);
+    if (!Number.isFinite(rr) || !Number.isFinite(lower) || !Number.isFinite(upper)) return null;
+    if (rr <= 0 || lower <= 0 || upper <= 0 || upper <= lower) return null;
+    const logRR = Math.log(rr);
+    const se = (Math.log(upper) - Math.log(lower)) / (2 * 1.96);
+    if (!Number.isFinite(logRR) || !Number.isFinite(se) || se <= 0) return null;
+    return { name: _escHtml(parts[0]), rr, lower, upper, logRR, se };
+  }).filter(Boolean);
+
+  const invalidRows = rawLines.length - studies.length;
+  if (studies.length < 2) {
+    output.innerHTML = `
+      <div class="stats-panel">
+        <strong>Need at least 2 valid studies to pool a forest plot.</strong><br>
+        Provide rows as <code>Study, RR, lower_CI, upper_CI</code> with 0 &lt; lower &lt; upper.<br>
+        Valid rows: ${studies.length}. Excluded invalid rows: ${invalidRows}.
+      </div>
+    `;
+    return;
+  }
 
   // Calculate pooled effect (inverse variance)
   let sumW = 0, sumWY = 0, sumW2 = 0;
@@ -6860,8 +6879,9 @@ function generateForest() {
   });
 
   const df = studies.length - 1;
-  const I2 = Math.max(0, ((Q - df) / Q) * 100);
-  const tau2 = Math.max(0, (Q - df) / (sumW - sumW2/sumW));
+  const tau2Denom = sumW - sumW2 / sumW;
+  const I2 = Q > 0 ? Math.max(0, ((Q - df) / Q) * 100) : 0;
+  const tau2 = tau2Denom > 0 ? Math.max(0, (Q - df) / tau2Denom) : 0;
 
   // Random effects pooled
   let sumWr = 0, sumWYr = 0;
@@ -6890,8 +6910,10 @@ function generateForest() {
   const usedLower = model === 'random' ? lowerPooledRE : lowerPooledFE;
   const usedUpper = model === 'random' ? upperPooledRE : upperPooledFE;
 
-  // Prediction interval (using proper t-distribution)
-  const piDF = Math.max(1, studies.length - 2);
+  // Prediction interval (t-distribution). Convention: t_{k-1} per Cochrane
+  // Handbook v6.5 (§10.10.4.3) / RevMan-2025, matching the rest of the
+  // allmeta portfolio (not the IntHout/Higgins 2016 t_{k-2} variant).
+  const piDF = Math.max(1, studies.length - 1);
   const tCrit = getTCritical(piDF);
   const sePooled = model === 'random' ? sePooledRE : sePooledFE;
   const piWidth = tCrit * Math.sqrt(tau2 + sePooled*sePooled);
@@ -6899,9 +6921,6 @@ function generateForest() {
   const piUpper = Math.exp((model === 'random' ? pooledLogRRr : pooledLogRR) + piWidth);
 
   // === BUILD INTERACTIVE PLOTLY FOREST PLOT ===
-  const output = document.getElementById('forest-output');
-  output.style.display = 'block';
-
   // Create plot container
   output.innerHTML = `
     <div id="forestPlotArea" style="width:100%; height:${Math.max(300, studies.length * 35 + 120)}px;"></div>

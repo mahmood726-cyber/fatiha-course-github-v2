@@ -1,6 +1,6 @@
 Mahmood Ahmad
 Tahir Heart Institute
-author@example.com
+mahmood726@gmail.com
 
 Protocol: FATIHA: A Multilingual Evidence Synthesis Course Platform with 26 Interactive Modules
 
