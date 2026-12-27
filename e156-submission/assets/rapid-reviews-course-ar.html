@@ -4134,9 +4134,9 @@
     function renderModuleList() {
       const list = document.getElementById('moduleList');
       list.innerHTML = modules.map((m, i) => `
-        <div class="عنصر الوحدة النمطية ${i === currentModule ? 'active' : ''} ${CompletedModules.has(i) ؟ 'مكتمل' : ''}"
+        <div class="عنصر الوحدة النمطية ${i === currentModule ? 'active' : ''} ${completedModules.has(i) ? 'مكتمل' : ''}"
              onclick="goToModule(${i})" tabindex="0" role="button"
-             aria-label="الوحدة ${i}: ${m.title} – ${m.subtitle}${CompletedModules.has(i) ? ' (مكتمل)' : ''}"
+             aria-label="الوحدة ${i}: ${m.title} – ${m.subtitle}${completedModules.has(i) ? ' (مكتمل)' : ''}"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToModule(${i});}">
           <div class="module-number">${completedModules.has(i) ? '✓' : i}</div>
           <div class="module-info">

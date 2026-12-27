@@ -2474,7 +2474,7 @@
     function renderModuleList() {
       const list = document.getElementById('moduleList');
       list.innerHTML = modules.map(m => `
-        <div class="عنصر الوحدة ${m.id === currentModule ? 'active' : ''} ${CompletedModules.has(m.id) ؟ 'مكتمل' : ''}"
+        <div class="عنصر الوحدة ${m.id === currentModule ? 'active' : ''} ${completedModules.has(m.id) ? 'مكتمل' : ''}"
              onclick="goToModule(${m.id})" tabindex="0" role="button" aria-label="الوحدة النمطية ${m.id}: ${m.title}"
              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goToModule(${m.id});}">
           <div class="module-number">${completedModules.has(m.id) ? '&#10003;' : m.id}</div>

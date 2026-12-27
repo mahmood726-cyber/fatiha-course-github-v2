@@ -14156,7 +14156,7 @@ function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;
       const predictionCount = Object.keys(storyPredictions).length;
       const correctPredictions = Object.values(storyPredictions).filter(p => p.correct).length;
 
-      if (completedModules >= 1) earnBadge('first_module'); إذا (CompletedModules >= 5) EarBadge('five_modules'); إذا (CompletedModules >= 23) كسبشارة('ready_practice'); إذا (CompletedModules >= 15) EarBadge('completionist'); إذا (predictionCount >= 1) كسبشارة('predictor'); إذا (التنبؤات الصحيحة >= 1) كسبشارة('correct_prediction'); إذا (predictionCount >= 11) كسبشارة('all_predictions'); إذا (gameState.streak >= 3) كسبشارة ('streak_3'); إذا (gameState.quizzesCompleted >= 5) كسبشارة('quiz_master');
+      if (completedModules >= 1) earnBadge('first_module'); إذا (completedModules >= 5) EarBadge('five_modules'); إذا (completedModules >= 23) كسبشارة('ready_practice'); إذا (completedModules >= 15) EarBadge('completionist'); إذا (predictionCount >= 1) كسبشارة('predictor'); إذا (التنبؤات الصحيحة >= 1) كسبشارة('correct_prediction'); إذا (predictionCount >= 11) كسبشارة('all_predictions'); إذا (gameState.streak >= 3) كسبشارة ('streak_3'); إذا (gameState.quizzesCompleted >= 5) كسبشارة('quiz_master');
     }
 
     function updateStreak() {
